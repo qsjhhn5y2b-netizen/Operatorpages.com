@@ -13,7 +13,13 @@ import type {
   UseQueryResult,
 } from "@tanstack/react-query";
 
-import type { HealthStatus } from "./api.schemas";
+import type {
+  HealthStatus,
+  House,
+  Organ,
+  Republic,
+  Spine,
+} from "./api.schemas";
 
 import { customFetch } from "../custom-fetch";
 import type { ErrorType } from "../custom-fetch";
@@ -92,6 +98,294 @@ export function useHealthCheck<
   request?: SecondParameter<typeof customFetch>;
 }): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
   const queryOptions = getHealthCheckQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns the Republic crown layer data
+ * @summary Get Republic overview
+ */
+export const getGetRepublicUrl = () => {
+  return `/api/republic`;
+};
+
+export const getRepublic = async (options?: RequestInit): Promise<Republic> => {
+  return customFetch<Republic>(getGetRepublicUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetRepublicQueryKey = () => {
+  return [`/api/republic`] as const;
+};
+
+export const getGetRepublicQueryOptions = <
+  TData = Awaited<ReturnType<typeof getRepublic>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getRepublic>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetRepublicQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getRepublic>>> = ({
+    signal,
+  }) => getRepublic({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getRepublic>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetRepublicQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getRepublic>>
+>;
+export type GetRepublicQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get Republic overview
+ */
+
+export function useGetRepublic<
+  TData = Awaited<ReturnType<typeof getRepublic>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof getRepublic>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetRepublicQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns all sovereign Houses in the Republic
+ * @summary List all Houses
+ */
+export const getListHousesUrl = () => {
+  return `/api/houses`;
+};
+
+export const listHouses = async (options?: RequestInit): Promise<House[]> => {
+  return customFetch<House[]>(getListHousesUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListHousesQueryKey = () => {
+  return [`/api/houses`] as const;
+};
+
+export const getListHousesQueryOptions = <
+  TData = Awaited<ReturnType<typeof listHouses>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listHouses>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListHousesQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listHouses>>> = ({
+    signal,
+  }) => listHouses({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listHouses>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListHousesQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listHouses>>
+>;
+export type ListHousesQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List all Houses
+ */
+
+export function useListHouses<
+  TData = Awaited<ReturnType<typeof listHouses>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listHouses>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListHousesQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns all cross-Republic Engines (Organs)
+ * @summary List all Organs
+ */
+export const getListOrgansUrl = () => {
+  return `/api/organs`;
+};
+
+export const listOrgans = async (options?: RequestInit): Promise<Organ[]> => {
+  return customFetch<Organ[]>(getListOrgansUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getListOrgansQueryKey = () => {
+  return [`/api/organs`] as const;
+};
+
+export const getListOrgansQueryOptions = <
+  TData = Awaited<ReturnType<typeof listOrgans>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listOrgans>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getListOrgansQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof listOrgans>>> = ({
+    signal,
+  }) => listOrgans({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof listOrgans>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type ListOrgansQueryResult = NonNullable<
+  Awaited<ReturnType<typeof listOrgans>>
+>;
+export type ListOrgansQueryError = ErrorType<unknown>;
+
+/**
+ * @summary List all Organs
+ */
+
+export function useListOrgans<
+  TData = Awaited<ReturnType<typeof listOrgans>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<
+    Awaited<ReturnType<typeof listOrgans>>,
+    TError,
+    TData
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getListOrgansQueryOptions(options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * Returns the five-layer Spine stack
+ * @summary Get the Spine
+ */
+export const getGetSpineUrl = () => {
+  return `/api/spine`;
+};
+
+export const getSpine = async (options?: RequestInit): Promise<Spine> => {
+  return customFetch<Spine>(getGetSpineUrl(), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetSpineQueryKey = () => {
+  return [`/api/spine`] as const;
+};
+
+export const getGetSpineQueryOptions = <
+  TData = Awaited<ReturnType<typeof getSpine>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<Awaited<ReturnType<typeof getSpine>>, TError, TData>;
+  request?: SecondParameter<typeof customFetch>;
+}) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey = queryOptions?.queryKey ?? getGetSpineQueryKey();
+
+  const queryFn: QueryFunction<Awaited<ReturnType<typeof getSpine>>> = ({
+    signal,
+  }) => getSpine({ signal, ...requestOptions });
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof getSpine>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetSpineQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getSpine>>
+>;
+export type GetSpineQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get the Spine
+ */
+
+export function useGetSpine<
+  TData = Awaited<ReturnType<typeof getSpine>>,
+  TError = ErrorType<unknown>,
+>(options?: {
+  query?: UseQueryOptions<Awaited<ReturnType<typeof getSpine>>, TError, TData>;
+  request?: SecondParameter<typeof customFetch>;
+}): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetSpineQueryOptions(options);
 
   const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
     queryKey: QueryKey;

@@ -1,6 +1,5 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
   description: API specification
@@ -10,6 +9,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: republic
+    description: Republic structure operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,62 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /republic:
+    get:
+      operationId: getRepublic
+      tags: [republic]
+      summary: Get Republic overview
+      description: Returns the Republic crown layer data
+      responses:
+        "200":
+          description: Republic crown data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Republic"
+  /houses:
+    get:
+      operationId: listHouses
+      tags: [republic]
+      summary: List all Houses
+      description: Returns all sovereign Houses in the Republic
+      responses:
+        "200":
+          description: List of Houses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/House"
+  /organs:
+    get:
+      operationId: listOrgans
+      tags: [republic]
+      summary: List all Organs
+      description: Returns all cross-Republic Engines (Organs)
+      responses:
+        "200":
+          description: List of Organs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Organ"
+  /spine:
+    get:
+      operationId: getSpine
+      tags: [republic]
+      summary: Get the Spine
+      description: Returns the five-layer Spine stack
+      responses:
+        "200":
+          description: Spine layers
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Spine"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +90,97 @@ components:
           type: string
       required:
         - status
-
+    Republic:
+      type: object
+      properties:
+        name:
+          type: string
+        tagline:
+          type: string
+        mythicConstant:
+          type: string
+        layers:
+          type: array
+          items:
+            type: string
+        cadence:
+          type: string
+        law:
+          type: string
+      required:
+        - name
+        - tagline
+        - mythicConstant
+        - layers
+        - cadence
+        - law
+    House:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        sigil:
+          type: string
+        doctrine:
+          type: string
+        status:
+          type: string
+          enum: [active, charter, dormant]
+        cadence:
+          type: string
+      required:
+        - id
+        - name
+        - sigil
+        - doctrine
+        - status
+        - cadence
+    Organ:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+          enum: [operational, scaling, offline]
+      required:
+        - id
+        - name
+        - role
+        - description
+        - status
+    SpineLayer:
+      type: object
+      properties:
+        level:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        elements:
+          type: array
+          items:
+            type: string
+      required:
+        - level
+        - name
+        - description
+        - elements
+    Spine:
+      type: object
+      properties:
+        layers:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpineLayer"
+      required:
+        - layers

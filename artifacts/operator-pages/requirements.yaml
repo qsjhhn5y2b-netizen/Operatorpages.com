@@ -1,0 +1,13 @@
+packages:
+  "framer-motion": "For monastic, precise page transitions and interactions"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility for merging tailwind classes without style conflicts"
+
+images:
+  - path: "artifacts/operator-pages/public/images/texture.png"
+    description: "Subtle, dark, gritty noise texture, monochromatic, very low opacity, suitable for a dark command center background"
+    aspect_ratio: "16:9"
+
+notes:
+  - Imports API hooks from @workspace/api-client-react per monorepo structure
+  - Vibe is dark, sovereign, precise, and editorial

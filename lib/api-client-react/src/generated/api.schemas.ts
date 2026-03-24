@@ -8,3 +8,56 @@
 export interface HealthStatus {
   status: string;
 }
+
+export interface Republic {
+  name: string;
+  tagline: string;
+  mythicConstant: string;
+  layers: string[];
+  cadence: string;
+  law: string;
+}
+
+export type HouseStatus = (typeof HouseStatus)[keyof typeof HouseStatus];
+
+export const HouseStatus = {
+  active: "active",
+  charter: "charter",
+  dormant: "dormant",
+} as const;
+
+export interface House {
+  id: string;
+  name: string;
+  sigil: string;
+  doctrine: string;
+  status: HouseStatus;
+  cadence: string;
+}
+
+export type OrganStatus = (typeof OrganStatus)[keyof typeof OrganStatus];
+
+export const OrganStatus = {
+  operational: "operational",
+  scaling: "scaling",
+  offline: "offline",
+} as const;
+
+export interface Organ {
+  id: string;
+  name: string;
+  role: string;
+  description: string;
+  status: OrganStatus;
+}
+
+export interface SpineLayer {
+  level: number;
+  name: string;
+  description: string;
+  elements: string[];
+}
+
+export interface Spine {
+  layers: SpineLayer[];
+}

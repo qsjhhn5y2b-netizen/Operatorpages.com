@@ -14,3 +14,58 @@ import * as zod from "zod";
 export const HealthCheckResponse = zod.object({
   status: zod.string(),
 });
+
+/**
+ * Returns the Republic crown layer data
+ * @summary Get Republic overview
+ */
+export const GetRepublicResponse = zod.object({
+  name: zod.string(),
+  tagline: zod.string(),
+  mythicConstant: zod.string(),
+  layers: zod.array(zod.string()),
+  cadence: zod.string(),
+  law: zod.string(),
+});
+
+/**
+ * Returns all sovereign Houses in the Republic
+ * @summary List all Houses
+ */
+export const ListHousesResponseItem = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  sigil: zod.string(),
+  doctrine: zod.string(),
+  status: zod.enum(["active", "charter", "dormant"]),
+  cadence: zod.string(),
+});
+export const ListHousesResponse = zod.array(ListHousesResponseItem);
+
+/**
+ * Returns all cross-Republic Engines (Organs)
+ * @summary List all Organs
+ */
+export const ListOrgansResponseItem = zod.object({
+  id: zod.string(),
+  name: zod.string(),
+  role: zod.string(),
+  description: zod.string(),
+  status: zod.enum(["operational", "scaling", "offline"]),
+});
+export const ListOrgansResponse = zod.array(ListOrgansResponseItem);
+
+/**
+ * Returns the five-layer Spine stack
+ * @summary Get the Spine
+ */
+export const GetSpineResponse = zod.object({
+  layers: zod.array(
+    zod.object({
+      level: zod.number(),
+      name: zod.string(),
+      description: zod.string(),
+      elements: zod.array(zod.string()),
+    }),
+  ),
+});
